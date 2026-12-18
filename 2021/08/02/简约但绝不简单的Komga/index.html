@@ -32,7 +32,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://cdn.jsdelivr.net/gh/wbsu2003/gitnote-images@master/picgo/2021/06/20210630142146.png">
 <meta property="article:published_time" content="2021-08-02T10:30:00.000Z">
-<meta property="article:modified_time" content="2026-12-15T03:55:51.296Z">
+<meta property="article:modified_time" content="2026-12-18T06:52:13.098Z">
 <meta property="article:author" content="杨浦老苏">
 <meta property="article:tag" content="calibre">
 <meta property="article:tag" content="docker">
@@ -465,7 +465,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-12-15 11:55:51" itemprop="dateModified" datetime="2026-12-15T11:55:51+08:00">2026-12-15</time>
+      <time title="修改时间：2026-12-18 14:52:13" itemprop="dateModified" datetime="2026-12-18T14:52:13+08:00">2026-12-18</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -580,7 +580,7 @@
 </tbody></table>
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/gitnote-images@master/picgo/2021/06/20210630112006.png"></p>
 <h1 id="命令行安装"><a href="#命令行安装" class="headerlink" title="命令行安装"></a>命令行安装</h1><p>在 <code>CentOS</code> 安装</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 在komga中创建子目录</span></span><br><span class="line"><span class="built_in">mkdir</span> config data</span><br><span class="line"></span><br><span class="line"><span class="comment"># 创建文件</span></span><br><span class="line"><span class="built_in">cd</span> config</span><br><span class="line"><span class="built_in">touch</span> database.sqlite</span><br><span class="line"></span><br><span class="line"><span class="comment"># 运行容器</span></span><br><span class="line">docker run \</span><br><span class="line">  --name=komga \</span><br><span class="line">  --user 1000:1000 \</span><br><span class="line">  -p 3080:8080 \</span><br><span class="line">  -v /usr/komga/config:/config \</span><br><span class="line">  -v /usr/komga/data:/data \</span><br><span class="line">  --restart unless-stopped \</span><br><span class="line">  gotson/komga:latest</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 在komga中创建子目录</span></span><br><span class="line"><span class="built_in">mkdir</span> config data</span><br><span class="line"></span><br><span class="line"><span class="comment"># 创建文件</span></span><br><span class="line"><span class="built_in">cd</span> config</span><br><span class="line"><span class="built_in">touch</span> database.sqlite</span><br><span class="line"></span><br><span class="line"><span class="comment"># 运行容器</span></span><br><span class="line">docker run \</span><br><span class="line">  <span class="attr">--name</span>=komga \</span><br><span class="line">  <span class="attr">--user</span> 1000:1000 \</span><br><span class="line">  <span class="attr">-p</span> 3080:8080 \</span><br><span class="line">  <span class="attr">-v</span> /usr/komga/config:/config \</span><br><span class="line">  <span class="attr">-v</span> /usr/komga/data:/data \</span><br><span class="line">  <span class="attr">--restart</span> unless-stopped \</span><br><span class="line">  gotson/komga:latest</span><br></pre></td></tr></table></figure>
 
 <h1 id="运行"><a href="#运行" class="headerlink" title="运行"></a>运行</h1><p>在浏览器中输入 <code>http://群晖IP:3080</code>，就能看到主界面了</p>
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/gitnote-images@master/picgo/2021/06/20210624154426.png"></p>

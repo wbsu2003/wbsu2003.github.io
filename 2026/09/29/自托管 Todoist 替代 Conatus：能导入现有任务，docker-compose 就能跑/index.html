@@ -32,7 +32,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://cdn.jsdelivr.net/gh/wbsu2003/images2026@main/picgo/2026/09/202609291021799.png">
 <meta property="article:published_time" content="2026-09-29T07:04:02.000Z">
-<meta property="article:modified_time" content="2026-12-15T03:55:51.359Z">
+<meta property="article:modified_time" content="2026-12-18T06:52:13.148Z">
 <meta property="article:author" content="杨浦老苏">
 <meta property="article:tag" content="docker">
 <meta property="article:tag" content="任务管理">
@@ -466,7 +466,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-12-15 11:55:51" itemprop="dateModified" datetime="2026-12-15T11:55:51+08:00">2026-12-15</time>
+      <time title="修改时间：2026-12-18 14:52:13" itemprop="dateModified" datetime="2026-12-18T14:52:13+08:00">2026-12-18</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -558,7 +558,7 @@
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/images2026@main/picgo/2026/09/202609291007559.png"></p>
 <p>Conatus 采用多容器架构部署，由 <code>db</code>（<code>PostgreSQL</code>）、<code>minio</code>（对象存储）、<code>migrate</code>、<code>bootstrap</code>（初始化和引导）、<code>app</code>（主应用）以及可选的 <code>backup</code>、<code>mcp</code> 等服务组成，建议使用 <code>docker-compose</code> 进行部署，可以自动处理服务间的依赖关系。</p>
 <h2 id="docker-compose-安装"><a href="#docker-compose-安装" class="headerlink" title="docker-compose 安装"></a>docker-compose 安装</h2><h3 id="1-下载-Compose-文件和环境模板"><a href="#1-下载-Compose-文件和环境模板" class="headerlink" title="1. 下载 Compose 文件和环境模板"></a>1. 下载 Compose 文件和环境模板</h3><p>首先创建目录并下载官方提供的 <code>docker-compose.yml</code> 和 <code>.env.example</code>：</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 新建文件夹 conatus 和 子目录</span></span><br><span class="line"><span class="built_in">mkdir</span> -p /volume1/docker/conatus/&#123;backups,data,mcp,minio&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment"># 进入 conatus 目录</span></span><br><span class="line"><span class="built_in">cd</span> /volume1/docker/conatus</span><br><span class="line"></span><br><span class="line"><span class="comment"># 下载</span></span><br><span class="line">curl -O https://raw.githubusercontent.com/nojusmorkunas/conatus/main/docker-compose.yml</span><br><span class="line">curl -o env.txt https://raw.githubusercontent.com/nojusmorkunas/conatus/main/.env.example</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 新建文件夹 conatus 和 子目录</span></span><br><span class="line"><span class="built_in">mkdir</span> <span class="attr">-p</span> /volume1/docker/conatus/&#123;backups,data,mcp,minio&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment"># 进入 conatus 目录</span></span><br><span class="line"><span class="built_in">cd</span> /volume1/docker/conatus</span><br><span class="line"></span><br><span class="line"><span class="comment"># 下载</span></span><br><span class="line">curl <span class="attr">-O</span> https://raw.githubusercontent.com/nojusmorkunas/conatus/main/docker-compose.yml</span><br><span class="line">curl <span class="attr">-o</span> env.txt https://raw.githubusercontent.com/nojusmorkunas/conatus/main/.env.example</span><br></pre></td></tr></table></figure>
 
 <p>也可以不用下载</p>
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/images2026@main/picgo/2026/09/202609271721824.png"></p>
@@ -590,7 +590,7 @@
 <figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">AI 助手</span><br><span class="line">   │</span><br><span class="line">   │ MCP</span><br><span class="line">   ▼</span><br><span class="line">┌──────────────┐</span><br><span class="line">│ MCP 侧车服务  │</span><br><span class="line">└──────┬───────┘</span><br><span class="line">       │</span><br><span class="line">       ▼</span><br><span class="line">┌──────────────┐</span><br><span class="line">│   主应用      │</span><br><span class="line">└──────────────┘</span><br></pre></td></tr></table></figure>
 
 <p>执行下面的命令：</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 一键启动</span></span><br><span class="line">docker-compose --env-file env.txt up -d  </span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 一键启动</span></span><br><span class="line">docker-compose <span class="attr">--env-file</span> env.txt up <span class="attr">-d</span>  </span><br></pre></td></tr></table></figure>
 
 <p>启动时需要拉取 <code>Conatus</code> 应用、操作工具、<code>PostgreSQL</code> 和 <code>MinIO</code> 镜像，完成后访问 <code>http://&lt;IP&gt;:4399</code> 即可。</p>
 <h1 id="运行"><a href="#运行" class="headerlink" title="运行"></a>运行</h1><p>在浏览器中访问 <code>http://&lt;群晖IP&gt;:4399</code> 即可进入登录界面。</p>
@@ -612,11 +612,11 @@
 <p>创建 <code>API Token</code></p>
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/images2026@main/picgo/2026/09/202609272146597.png"></p>
 <p> 调用 <code>REST</code> 接口获取尚未完成的任务列表</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">curl -H <span class="string">&quot;Authorization: Bearer tdm_P9i382EHuTTWpAbUEc8wGJDxaNcQC0Zu&quot;</span> <span class="string">&quot;http://192.168.0.197:4399/api/v1/tasks?completed=false&quot;</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">curl <span class="attr">-H</span> <span class="string">&quot;Authorization: Bearer tdm_P9i382EHuTTWpAbUEc8wGJDxaNcQC0Zu&quot;</span> <span class="string">&quot;http://192.168.0.197:4399/api/v1/tasks?completed=false&quot;</span></span><br></pre></td></tr></table></figure>
 
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/images2026@main/picgo/2026/09/202609272150629.png"></p>
 <h2 id="MCP"><a href="#MCP" class="headerlink" title="MCP"></a>MCP</h2><p>默认情况下，<code>MCP</code>服务并没有启动，如果需要使用，需要先启用 <code>env.txt</code> 中的相关参数，然后再执行</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 启动 mcp 服务</span></span><br><span class="line">docker-compose --env-file env.txt --profile mcp up -d  </span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 启动 mcp 服务</span></span><br><span class="line">docker-compose <span class="attr">--env-file</span> env.txt <span class="attr">--profile</span> mcp up <span class="attr">-d</span>  </span><br></pre></td></tr></table></figure>
 
 <p>如果一切正常，应该能看到 <code>conatus-mcp</code> 服务</p>
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/images2026@main/picgo/2026/09/202609281037813.png"></p>

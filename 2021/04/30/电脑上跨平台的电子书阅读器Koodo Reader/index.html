@@ -32,7 +32,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://cdn.jsdelivr.net/gh/wbsu2003/gitnote-images@master/picgo/2021/04/20210430165854.png">
 <meta property="article:published_time" content="2021-04-30T10:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-15T03:55:51.295Z">
+<meta property="article:modified_time" content="2026-12-18T06:52:13.098Z">
 <meta property="article:author" content="杨浦老苏">
 <meta property="article:tag" content="Electron">
 <meta property="article:tag" content="docker">
@@ -464,7 +464,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-12-15 11:55:51" itemprop="dateModified" datetime="2026-12-15T11:55:51+08:00">2026-12-15</time>
+      <time title="修改时间：2026-12-18 14:52:13" itemprop="dateModified" datetime="2026-12-18T14:52:13+08:00">2026-12-18</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -547,7 +547,7 @@
 <h2 id="2-下载代码"><a href="#2-下载代码" class="headerlink" title="2.  下载代码"></a>2.  下载代码</h2><blockquote>
 <p>用 SSH 客户端连到群晖，在 <code>docker</code> 目录中执行下面的命令</p>
 </blockquote>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 进入 docker 目录</span></span><br><span class="line"><span class="built_in">cd</span> /volume1/docker</span><br><span class="line"></span><br><span class="line"><span class="comment"># Clone 代码库到 docker/koodo-reader 目录</span></span><br><span class="line">git <span class="built_in">clone</span> --recurse-submodules https://gitee.com/troyeguo/koodo-reader.git koodo-reader </span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 进入 docker 目录</span></span><br><span class="line"><span class="built_in">cd</span> /volume1/docker</span><br><span class="line"></span><br><span class="line"><span class="comment"># Clone 代码库到 docker/koodo-reader 目录</span></span><br><span class="line">git <span class="built_in">clone</span> <span class="attr">--recurse-submodules</span> https://gitee.com/troyeguo/koodo-reader.git koodo-reader </span><br></pre></td></tr></table></figure>
 
 <blockquote>
 <p>我用的是国内源，应该比用 <code>github</code> 会快一些吧</p>
@@ -556,7 +556,7 @@
 <h2 id="3-修改-docker-compose-yaml"><a href="#3-修改-docker-compose-yaml" class="headerlink" title="3.  修改 docker-compose.yaml"></a>3.  修改 docker-compose.yaml</h2><p>编辑 <code>docker-compose.yaml</code> 文件，老苏只是修改了群晖的本地端口为 <code>3480</code></p>
 <figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">version:</span> <span class="string">&quot;3&quot;</span></span><br><span class="line"><span class="attr">services:</span></span><br><span class="line">  <span class="attr">koodo:</span></span><br><span class="line">    <span class="attr">build:</span> <span class="string">.</span></span><br><span class="line">    <span class="attr">ports:</span></span><br><span class="line">      <span class="bullet">-</span> <span class="string">&quot;3480:80&quot;</span></span><br></pre></td></tr></table></figure>
 
-<h2 id="4-开始构建"><a href="#4-开始构建" class="headerlink" title="4. 开始构建"></a>4. 开始构建</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 进入 koodo-reader 目录</span></span><br><span class="line"><span class="built_in">cd</span> koodo-reader</span><br><span class="line"></span><br><span class="line"><span class="comment"># 运行</span></span><br><span class="line">docker-compose up -d</span><br></pre></td></tr></table></figure>
+<h2 id="4-开始构建"><a href="#4-开始构建" class="headerlink" title="4. 开始构建"></a>4. 开始构建</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 进入 koodo-reader 目录</span></span><br><span class="line"><span class="built_in">cd</span> koodo-reader</span><br><span class="line"></span><br><span class="line"><span class="comment"># 运行</span></span><br><span class="line">docker-compose up <span class="attr">-d</span></span><br></pre></td></tr></table></figure>
 
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/gitnote-images@master/picgo/2021/04/20210427152923.png"></p>
 <h2 id="5-释放空间"><a href="#5-释放空间" class="headerlink" title="5.  释放空间"></a>5.  释放空间</h2><p>在镜像构建过程中，下载了两个基础镜像，<code>nginx:stable</code> 和<code>node:lts-stretch</code>，加起来差不多有 <code>1G</code></p>

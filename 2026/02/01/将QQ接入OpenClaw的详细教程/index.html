@@ -32,7 +32,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://cdn.jsdelivr.net/gh/wbsu2003/images2026@main/picgo/2026/01/202602011556792.png">
 <meta property="article:published_time" content="2026-02-01T08:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-15T03:55:51.355Z">
+<meta property="article:modified_time" content="2026-12-18T06:52:13.145Z">
 <meta property="article:author" content="杨浦老苏">
 <meta property="article:tag" content="AI">
 <meta property="article:tag" content="docker">
@@ -465,7 +465,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-12-15 11:55:51" itemprop="dateModified" datetime="2026-12-15T11:55:51+08:00">2026-12-15</time>
+      <time title="修改时间：2026-12-18 14:52:13" itemprop="dateModified" datetime="2026-12-18T14:52:13+08:00">2026-12-18</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -543,10 +543,10 @@
 <p>为了最大程度跟上一篇文章保持一致，所以只改了镜像名称和容器内的路径，启动之前，需将 <code>moltbot.json</code> 改名为 <code>openclaw.json</code>，否则可能会一直提示 <code>Missing config. Run openclaw setup or set gateway.mode=local (or pass --allow-unconfigured).</code></p>
 <p>如果你的 <code>config</code> 目录中还没有 <code>moltbot.json</code> 或者 <code>openclaw.json</code>，需要先运行 <code>onboarding</code> 向导</p>
 <h2 id="上期的勘误"><a href="#上期的勘误" class="headerlink" title="上期的勘误"></a>上期的勘误</h2><p>另外做个勘误，上文 <a href="https://laosu.tech/2026/01/30/Docker%E6%96%B9%E5%BC%8F%E5%AE%89%E8%A3%85%E4%BD%A0%E7%9A%84%E7%A7%81%E4%BA%BAAI%E7%94%B5%E8%84%91%E5%8A%A9%E6%89%8BMoltbot">Docker方式安装你的私人AI电脑助手Moltbot</a>] 中启动 <code>onboarding</code> 向导写的是</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 运行设置</span></span><br><span class="line">docker compose run --<span class="built_in">rm</span> -it moltbot-cli onboard</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 运行设置</span></span><br><span class="line">docker compose run <span class="attr">--rm</span> <span class="attr">-it</span> moltbot-cli onboard</span><br></pre></td></tr></table></figure>
 
 <p>但是实际上应该用👇 这个</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 运行设置</span></span><br><span class="line">docker-compose run --<span class="built_in">rm</span> moltbot-cli onboard</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 运行设置</span></span><br><span class="line">docker-compose run <span class="attr">--rm</span> moltbot-cli onboard</span><br></pre></td></tr></table></figure>
 
 <p>截图中是正确的</p>
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/images2026@main/picgo/2026/01/202602011520238.png"></p>
@@ -564,7 +564,7 @@
 <li><strong>错误提示</strong>：<code>AI</code> 无响应时自动提示用户检查配置</li>
 <li><strong>易于安装与配置</strong>：提供交互式配置方式和命令行配置选项，简化设置过程。</li>
 </ul>
-<h1 id="安装与配置"><a href="#安装与配置" class="headerlink" title="安装与配置"></a>安装与配置</h1><h2 id="安装-QQ-插件"><a href="#安装-QQ-插件" class="headerlink" title="安装 QQ 插件"></a>安装 QQ 插件</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 进入 moltbot 目录</span></span><br><span class="line"><span class="built_in">cd</span> /volume1/docker/moltbot</span><br><span class="line"></span><br><span class="line"><span class="comment"># 延长超时时间（如果你的机器性能比较弱，可以设置的再大一点）</span></span><br><span class="line"><span class="built_in">export</span> COMPOSE_HTTP_TIMEOUT=600</span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看当前所有插件</span></span><br><span class="line">docker-compose run --<span class="built_in">rm</span> moltbot-cli plugins list</span><br></pre></td></tr></table></figure>
+<h1 id="安装与配置"><a href="#安装与配置" class="headerlink" title="安装与配置"></a>安装与配置</h1><h2 id="安装-QQ-插件"><a href="#安装-QQ-插件" class="headerlink" title="安装 QQ 插件"></a>安装 QQ 插件</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 进入 moltbot 目录</span></span><br><span class="line"><span class="built_in">cd</span> /volume1/docker/moltbot</span><br><span class="line"></span><br><span class="line"><span class="comment"># 延长超时时间（如果你的机器性能比较弱，可以设置的再大一点）</span></span><br><span class="line"><span class="built_in">export</span> COMPOSE_HTTP_TIMEOUT=600</span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看当前所有插件</span></span><br><span class="line">docker-compose run <span class="attr">--rm</span> moltbot-cli plugins list</span><br></pre></td></tr></table></figure>
 
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/images2026@main/picgo/2026/01/202602011155839.png"></p>
 <p>下载 <code>QQ</code> 插件，地址：<code>https://github.com/sliverp/qqbot</code></p>
@@ -573,11 +573,11 @@
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/images2026@main/picgo/2026/01/202602011216894.png"></p>
 <p>对应容器内的目录为 <code>/home/node/clawd/qqbot-main</code></p>
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/images2026@main/picgo/2026/01/202602011219876.png"></p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 安装 QQ 插件</span></span><br><span class="line">docker-compose run --<span class="built_in">rm</span> moltbot-cli plugins install /home/node/clawd/qqbot-main/.</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 安装 QQ 插件</span></span><br><span class="line">docker-compose run <span class="attr">--rm</span> moltbot-cli plugins install /home/node/clawd/qqbot-main/.</span><br></pre></td></tr></table></figure>
 
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/images2026@main/picgo/2026/01/202602011233377.png"></p>
 <p>检查一下是否安装成功</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 查看当前所有插件</span></span><br><span class="line">docker-compose run --<span class="built_in">rm</span> moltbot-cli plugins list</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 查看当前所有插件</span></span><br><span class="line">docker-compose run <span class="attr">--rm</span> moltbot-cli plugins list</span><br></pre></td></tr></table></figure>
 
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/images2026@main/picgo/2026/01/202602011236098.png"></p>
 <h2 id="配置"><a href="#配置" class="headerlink" title="配置"></a>配置</h2><h3 id="获取-QQ-机器人凭证"><a href="#获取-QQ-机器人凭证" class="headerlink" title="获取 QQ 机器人凭证"></a>获取 QQ 机器人凭证</h3><ol>
@@ -599,7 +599,7 @@
 </li>
 </ol>
 <h3 id="添加配置"><a href="#添加配置" class="headerlink" title="添加配置"></a>添加配置</h3><h4 id="方式一：交互式配置"><a href="#方式一：交互式配置" class="headerlink" title="方式一：交互式配置"></a>方式一：交互式配置</h4><p>通过交互方式进行配置</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 选择 qqbot，按提示输入 Token</span></span><br><span class="line">docker-compose run --<span class="built_in">rm</span> moltbot-cli channels add</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 选择 qqbot，按提示输入 Token</span></span><br><span class="line">docker-compose run <span class="attr">--rm</span> moltbot-cli channels add</span><br></pre></td></tr></table></figure>
 
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/images2026@main/picgo/2026/01/202602011317915.png"></p>
 <p>选中 <code>QQ Bot</code></p>
@@ -609,7 +609,7 @@
 <p>输入 <code>ClientSecret</code>，也就是 <code>AppSecret</code></p>
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/images2026@main/picgo/2026/01/202602011331751.png"></p>
 <h4 id="方式二：命令行配置"><a href="#方式二：命令行配置" class="headerlink" title="方式二：命令行配置"></a>方式二：命令行配置</h4><p>也可以直接用命令行配置</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 命令行配置</span></span><br><span class="line">docker-compose run --<span class="built_in">rm</span> moltbot-cli channels add --channel qqbot --token <span class="string">&quot;AppID:AppSecret&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 示例</span></span><br><span class="line">docker-compose run --<span class="built_in">rm</span> moltbot-cli channels add --channel qqbot --token <span class="string">&quot;102146862:xxxxxxxx&quot;</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 命令行配置</span></span><br><span class="line">docker-compose run <span class="attr">--rm</span> moltbot-cli channels add <span class="attr">--channel</span> qqbot <span class="attr">--token</span> <span class="string">&quot;AppID:AppSecret&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 示例</span></span><br><span class="line">docker-compose run <span class="attr">--rm</span> moltbot-cli channels add <span class="attr">--channel</span> qqbot <span class="attr">--token</span> <span class="string">&quot;102146862:xxxxxxxx&quot;</span></span><br></pre></td></tr></table></figure>
 
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/images2026@main/picgo/2026/01/202602011413273.png"></p>
 <h3 id="手动编辑配置"><a href="#手动编辑配置" class="headerlink" title="手动编辑配置"></a>手动编辑配置</h3><p>如果你比较熟悉，可以直接编辑配置文件 <code>moltdbot.json</code></p>

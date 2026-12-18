@@ -32,7 +32,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://cdn.jsdelivr.net/gh/wbsu2003/images2025@main/picgo/2025/01/202412121828902.png">
 <meta property="article:published_time" content="2024-12-13T01:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-15T03:55:51.323Z">
+<meta property="article:modified_time" content="2026-12-18T06:52:13.120Z">
 <meta property="article:author" content="杨浦老苏">
 <meta property="article:tag" content="docker">
 <meta property="article:tag" content="多媒体">
@@ -466,7 +466,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-12-15 11:55:51" itemprop="dateModified" datetime="2026-12-15T11:55:51+08:00">2026-12-15</time>
+      <time title="修改时间：2026-12-18 14:52:13" itemprop="dateModified" datetime="2026-12-18T14:52:13+08:00">2026-12-18</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -553,7 +553,7 @@
 <p>只要下载 <code>mongo</code> 的库文件就行，接下来就可以进入安装环节了</p>
 <h1 id="安装"><a href="#安装" class="headerlink" title="安装"></a>安装</h1><p>在群晖上以 Docker 方式安装。</p>
 <h2 id="创建目录"><a href="#创建目录" class="headerlink" title="创建目录"></a>创建目录</h2><p>首先要把目录建好，方便往里面丢文件，非群晖的可以参考</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 新建文件夹 yyets 和子目录</span></span><br><span class="line"><span class="built_in">mkdir</span> -p /volume1/docker/yyets/&#123;subtitle_data,meilisearch_data,mongo_data,mysql_data&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment"># 进入 yyets 目录</span></span><br><span class="line"><span class="built_in">cd</span> /volume1/docker/yyets</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 新建文件夹 yyets 和子目录</span></span><br><span class="line"><span class="built_in">mkdir</span> <span class="attr">-p</span> /volume1/docker/yyets/&#123;subtitle_data,meilisearch_data,mongo_data,mysql_data&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment"># 进入 yyets 目录</span></span><br><span class="line"><span class="built_in">cd</span> /volume1/docker/yyets</span><br></pre></td></tr></table></figure>
 
 <h2 id="yyets-env-txt"><a href="#yyets-env-txt" class="headerlink" title="yyets.env.txt"></a>yyets.env.txt</h2><p><code>yyets.env.txt</code> 源自于官方另一个库中的 <code>yyets.env</code></p>
 <blockquote>
@@ -614,7 +614,7 @@
 <h2 id="yyets-mongo-gz"><a href="#yyets-mongo-gz" class="headerlink" title="yyets_mongo.gz"></a>yyets_mongo.gz</h2><p>将我们在准备环境下载的 <code>mongo</code> 数据库文件 <code>yyets_mongo.gz</code> 也放入 <code>yyets</code> 根目录</p>
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/images2025@main/picgo/2025/01/202412112201405.png"></p>
 <h2 id="一键启动"><a href="#一键启动" class="headerlink" title="一键启动"></a>一键启动</h2><p>现在依次执行下面的命令</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 启动数据库</span></span><br><span class="line">docker-compose up -d mongo</span><br><span class="line"></span><br><span class="line"><span class="comment"># 数据库文件拷入容器</span></span><br><span class="line">docker <span class="built_in">cp</span> yyets_mongo.gz yyets-mongo:/tmp</span><br><span class="line"></span><br><span class="line"><span class="comment"># 导入数据库</span></span><br><span class="line">docker <span class="built_in">exec</span> yyets-mongo mongorestore --gzip --archive=/tmp/yyets_mongo.gz --nsFrom <span class="string">&quot;share.*&quot;</span> --nsTo <span class="string">&quot;zimuzu.*&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 删除数据库文件</span></span><br><span class="line">docker <span class="built_in">exec</span> yyets-mongo <span class="built_in">rm</span> /tmp/yyets_mongo.gz</span><br><span class="line"></span><br><span class="line"><span class="comment"># 开启服务</span></span><br><span class="line">docker-compose up -d</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 启动数据库</span></span><br><span class="line">docker-compose up <span class="attr">-d</span> mongo</span><br><span class="line"></span><br><span class="line"><span class="comment"># 数据库文件拷入容器</span></span><br><span class="line">docker <span class="built_in">cp</span> yyets_mongo.gz yyets-mongo:/tmp</span><br><span class="line"></span><br><span class="line"><span class="comment"># 导入数据库</span></span><br><span class="line">docker <span class="built_in">exec</span> yyets-mongo mongorestore <span class="attr">--gzip</span> <span class="attr">--archive</span>=/tmp/yyets_mongo.gz <span class="attr">--nsFrom</span> <span class="string">&quot;share.*&quot;</span> <span class="attr">--nsTo</span> <span class="string">&quot;zimuzu.*&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 删除数据库文件</span></span><br><span class="line">docker <span class="built_in">exec</span> yyets-mongo <span class="built_in">rm</span> /tmp/yyets_mongo.gz</span><br><span class="line"></span><br><span class="line"><span class="comment"># 开启服务</span></span><br><span class="line">docker-compose up <span class="attr">-d</span></span><br></pre></td></tr></table></figure>
 
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/images2025@main/picgo/2025/01/202412112206028.png"></p>
 <p>不出意外的话，应该会有 <code>6</code> 个容器正常运行</p>

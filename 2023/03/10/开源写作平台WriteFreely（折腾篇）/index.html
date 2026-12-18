@@ -32,7 +32,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://cdn.jsdelivr.net/gh/wbsu2003/images2022@main/picgo/2022/12/202301111402292.png">
 <meta property="article:published_time" content="2023-03-10T00:35:00.000Z">
-<meta property="article:modified_time" content="2026-12-15T03:55:51.315Z">
+<meta property="article:modified_time" content="2026-12-18T06:52:13.113Z">
 <meta property="article:author" content="杨浦老苏">
 <meta property="article:tag" content="ActivityPub">
 <meta property="article:tag" content="blog">
@@ -465,7 +465,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-12-15 11:55:51" itemprop="dateModified" datetime="2026-12-15T11:55:51+08:00">2026-12-15</time>
+      <time title="修改时间：2026-12-18 14:52:13" itemprop="dateModified" datetime="2026-12-18T14:52:13+08:00">2026-12-18</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -530,7 +530,7 @@
     
     <div class="post-body" itemprop="articleBody"><h1 id="设置向导"><a href="#设置向导" class="headerlink" title="设置向导"></a>设置向导</h1><p>除了直接修改 <code>config.ini</code> 之外，你还可以进入容器用命令行进行设置</p>
 <p>在 <code>SSH</code> 客户端执行下面的命令</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 生成 config.ini</span></span><br><span class="line">docker <span class="built_in">exec</span> -it writefreely ./writefreely --config</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 生成 config.ini</span></span><br><span class="line">docker <span class="built_in">exec</span> <span class="attr">-it</span> writefreely ./writefreely <span class="attr">--config</span></span><br></pre></td></tr></table></figure>
 
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/images2022@main/picgo/2022/12/202301111323744.png"></p>
 <p>也可以通过群晖的 <code>终端机</code></p>
@@ -543,7 +543,7 @@
 <p>为了便于说明，我们假设数据库密码为 <code>123456</code></p>
 </blockquote>
 <p>接下来，我们要需要改 <code>config.ini</code> 中关于数据库的部分，按照我们的设置，替换为下面的代码 </p>
-<figure class="highlight ini"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="section">[database]</span></span><br><span class="line"><span class="attr">type</span>     = mysql</span><br><span class="line"><span class="attr">username</span> = writefreely</span><br><span class="line"><span class="attr">password</span> = <span class="number">123456</span></span><br><span class="line"><span class="attr">database</span> = writefreely</span><br><span class="line"><span class="attr">host</span>     = <span class="number">192.168</span>.<span class="number">0.197</span></span><br><span class="line"><span class="attr">port</span>     = <span class="number">3307</span></span><br><span class="line"><span class="attr">tls</span>      = <span class="literal">false</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight ini"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="section">[database]</span></span><br><span class="line"><span class="attr">type</span>     = mysql</span><br><span class="line"><span class="attr">username</span> = writefreely</span><br><span class="line"><span class="attr">password</span> = <span class="number">123456</span></span><br><span class="line"><span class="attr">database</span> = writefreely</span><br><span class="line"><span class="attr">host</span>     = 192.168.0.197</span><br><span class="line"><span class="attr">port</span>     = <span class="number">3307</span></span><br><span class="line"><span class="attr">tls</span>      = <span class="literal">false</span></span><br></pre></td></tr></table></figure>
 
 <p>数据库部分的参数说明：</p>
 <table>

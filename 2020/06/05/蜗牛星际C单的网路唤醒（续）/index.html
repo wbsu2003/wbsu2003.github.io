@@ -32,7 +32,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://cdn.jsdelivr.net/gh/wbsu2003/gitnote-images@master/mynote/2020/05/31/com.gianbresa.wake-1590924230496.png">
 <meta property="article:published_time" content="2020-06-05T12:35:00.000Z">
-<meta property="article:modified_time" content="2026-12-15T03:55:51.288Z">
+<meta property="article:modified_time" content="2026-12-18T06:52:13.092Z">
 <meta property="article:author" content="杨浦老苏">
 <meta property="article:tag" content="WOL">
 <meta property="article:tag" content="群晖">
@@ -464,7 +464,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-12-15 11:55:51" itemprop="dateModified" datetime="2026-12-15T11:55:51+08:00">2026-12-15</time>
+      <time title="修改时间：2026-12-18 14:52:13" itemprop="dateModified" datetime="2026-12-18T14:52:13+08:00">2026-12-18</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -543,7 +543,7 @@
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/gitnote-images@master/mynote/2020/05/31/1590920373468-1590920373470.png" alt="title"></p>
 <p>既然 LAN 模式没问题，接下来我们要做的就是想办法把广播地址给映射到外网去。</p>
 <p>第一步：在 <code>frpc.ini</code> 中，增加一段，</p>
-<figure class="highlight ini"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="section">[wol_wn]</span></span><br><span class="line"><span class="attr">type</span> = udp</span><br><span class="line"><span class="attr">local_ip</span> = <span class="number">192.168</span>.<span class="number">0.255</span></span><br><span class="line"><span class="attr">local_port</span> = <span class="number">9</span></span><br><span class="line"><span class="attr">remote_port</span> = <span class="number">20495</span></span><br><span class="line"><span class="attr">use_encryption</span> = <span class="literal">false</span></span><br><span class="line"><span class="attr">use_compression</span> = <span class="literal">false</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight ini"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="section">[wol_wn]</span></span><br><span class="line"><span class="attr">type</span> = udp</span><br><span class="line"><span class="attr">local_ip</span> = 192.168.0.255</span><br><span class="line"><span class="attr">local_port</span> = <span class="number">9</span></span><br><span class="line"><span class="attr">remote_port</span> = <span class="number">20495</span></span><br><span class="line"><span class="attr">use_encryption</span> = <span class="literal">false</span></span><br><span class="line"><span class="attr">use_compression</span> = <span class="literal">false</span></span><br></pre></td></tr></table></figure>
 
 <p>第二步：在 WolOn app 中 进行设置</p>
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/gitnote-images@master/mynote/2020/05/31/1590918052034-1590918052036.png" alt="title"></p>

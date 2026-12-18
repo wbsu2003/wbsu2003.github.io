@@ -32,7 +32,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://cdn.jsdelivr.net/gh/wbsu2003/images2023@main/picgo/2023/10/202310261602684.png">
 <meta property="article:published_time" content="2023-10-30T00:40:00.000Z">
-<meta property="article:modified_time" content="2026-12-15T03:55:51.314Z">
+<meta property="article:modified_time" content="2026-12-18T06:52:13.113Z">
 <meta property="article:author" content="杨浦老苏">
 <meta property="article:tag" content="docker">
 <meta property="article:tag" content="仓库管理">
@@ -465,7 +465,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-12-15 11:55:51" itemprop="dateModified" datetime="2026-12-15T11:55:51+08:00">2026-12-15</time>
+      <time title="修改时间：2026-12-18 14:52:13" itemprop="dateModified" datetime="2026-12-18T14:52:13+08:00">2026-12-18</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -618,7 +618,7 @@
 <p>更多的参数说明，请看官方文档：<span class="exturl" data-url="aHR0cHM6Ly9kb2NzLmludmVudHJlZS5vcmcvZW4vc3RhYmxlL3N0YXJ0L2NvbmZpZy8=">https://docs.inventree.org/en/stable/start/config/<i class="fa fa-external-link-alt"></i></span></p>
 <p>以上建议是给和老苏一样的小白用户的，高手请忽略</p>
 <h1 id="命令行安装"><a href="#命令行安装" class="headerlink" title="命令行安装"></a>命令行安装</h1><h2 id="上传文件"><a href="#上传文件" class="headerlink" title="上传文件"></a>上传文件</h2><p>文件准备好之后，依次执行下面的命令</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 新建文件夹 inventree 和 子目录</span></span><br><span class="line"><span class="built_in">mkdir</span> -p /volume1/docker/inventree/data</span><br><span class="line"></span><br><span class="line"><span class="comment"># 进入 inventree 目录</span></span><br><span class="line"><span class="built_in">cd</span> /volume1/docker/inventree</span><br><span class="line"></span><br><span class="line"><span class="comment"># 将 docker-compose.yml 、.env 、 nginx.prod.conf 放入当前目录</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 新建文件夹 inventree 和 子目录</span></span><br><span class="line"><span class="built_in">mkdir</span> <span class="attr">-p</span> /volume1/docker/inventree/data</span><br><span class="line"></span><br><span class="line"><span class="comment"># 进入 inventree 目录</span></span><br><span class="line"><span class="built_in">cd</span> /volume1/docker/inventree</span><br><span class="line"></span><br><span class="line"><span class="comment"># 将 docker-compose.yml 、.env 、 nginx.prod.conf 放入当前目录</span></span><br></pre></td></tr></table></figure>
 
 <p>现在的目录</p>
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/images2023@main/picgo/2023/10/202310261414923.png"></p>
@@ -646,7 +646,7 @@
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 创建管理员账号</span></span><br><span class="line">docker-compose run inventree-server invoke superuser</span><br></pre></td></tr></table></figure>
 
 <h2 id="启动-Docker-容器"><a href="#启动-Docker-容器" class="headerlink" title="启动 Docker 容器"></a>启动 Docker 容器</h2><p>现在可以开始启动了</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 一键启动（不带 redis）</span></span><br><span class="line">docker-compose up -d</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 一键启动（不带 redis）</span></span><br><span class="line">docker-compose up <span class="attr">-d</span></span><br></pre></td></tr></table></figure>
 
 <p>如果需要 <code>Redis</code> 服务 ，首先修改 <code>.env</code> 中的 <code>redis</code> 设置，取消 <code>INVENTREE_CACHE_HOST</code> 和 <code>INVENTREE_CACHE_PORT</code> 前面的注释</p>
 <blockquote>
@@ -654,7 +654,7 @@
 </blockquote>
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/images2023@main/picgo/2023/10/202310261453704.png"></p>
 <p>然后再执行下面的启动命令</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 一键启动（带 redis）</span></span><br><span class="line">docker-compose --profile redis up -d</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 一键启动（带 redis）</span></span><br><span class="line">docker-compose <span class="attr">--profile</span> redis up <span class="attr">-d</span></span><br></pre></td></tr></table></figure>
 
 <p>不出意外的话，我们在 <code>Docker</code> 管理器中应该看到下面这样</p>
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/images2023@main/picgo/2023/10/202310251733782.png"></p>
@@ -676,7 +676,7 @@
 
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/images2023@main/picgo/2023/10/202310251737645.png"></p>
 <h2 id="其他"><a href="#其他" class="headerlink" title="其他"></a>其他</h2><p>一些其他可能会用到的命令</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 一键删除</span></span><br><span class="line">docker-compose down</span><br><span class="line"></span><br><span class="line"><span class="comment"># 将数据库导出为 JSON</span></span><br><span class="line">docker-compose run inventree-server invoke export-records -f /volume1/docker/inventree/data/data.json</span><br><span class="line"></span><br><span class="line"><span class="comment"># 删除卷</span></span><br><span class="line">docker volume <span class="built_in">rm</span> -f inventree_data</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 一键删除</span></span><br><span class="line">docker-compose down</span><br><span class="line"></span><br><span class="line"><span class="comment"># 将数据库导出为 JSON</span></span><br><span class="line">docker-compose run inventree-server invoke export-records <span class="attr">-f</span> /volume1/docker/inventree/data/data.json</span><br><span class="line"></span><br><span class="line"><span class="comment"># 删除卷</span></span><br><span class="line">docker volume <span class="built_in">rm</span> <span class="attr">-f</span> inventree_data</span><br></pre></td></tr></table></figure>
 
 <h1 id="参考文档"><a href="#参考文档" class="headerlink" title="参考文档"></a>参考文档</h1><blockquote>
 <p>InvenTree<br>地址：<span class="exturl" data-url="aHR0cHM6Ly9naXRodWIuY29tL2ludmVudHJlZQ==">https://github.com/inventree<i class="fa fa-external-link-alt"></i></span></p>

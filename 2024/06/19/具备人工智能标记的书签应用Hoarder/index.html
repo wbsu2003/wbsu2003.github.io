@@ -32,7 +32,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://cdn.jsdelivr.net/gh/wbsu2003/images2024@main/picgo/2024/05/202406181732385.png">
 <meta property="article:published_time" content="2024-06-19T11:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-15T03:55:51.325Z">
+<meta property="article:modified_time" content="2026-12-18T06:52:13.122Z">
 <meta property="article:author" content="杨浦老苏">
 <meta property="article:tag" content="docker">
 <meta property="article:tag" content="书签">
@@ -466,7 +466,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-12-15 11:55:51" itemprop="dateModified" datetime="2026-12-15T11:55:51+08:00">2026-12-15</time>
+      <time title="修改时间：2026-12-18 14:52:13" itemprop="dateModified" datetime="2026-12-18T14:52:13+08:00">2026-12-18</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -558,7 +558,7 @@
 <h1 id="安装"><a href="#安装" class="headerlink" title="安装"></a>安装</h1><p>在群晖上以 Docker 方式安装。</p>
 <p>涉及到多个容器，采用 <code>docker-compose</code> 方式安装</p>
 <h2 id="env-txt"><a href="#env-txt" class="headerlink" title="env.txt"></a>env.txt</h2><p>将下面的内容保存为 <code>env.txt</code> 文件</p>
-<figure class="highlight ini"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">NEXTAUTH_SECRET</span>=<span class="number">4</span>SnT8OKdC9p8bL23a6KHRiPFfRfXJOQC5E4VExPTBaNcBg8Z</span><br><span class="line"><span class="attr">MEILI_MASTER_KEY</span>=fjJ+q1KEAg3Kxl3NxHbYKOhK1qB37RUK4VOpILyG5g6CsAWw</span><br><span class="line"><span class="attr">NEXTAUTH_URL</span>=http://<span class="number">192.168</span>.<span class="number">0.197</span>:<span class="number">3312</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight ini"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">NEXTAUTH_SECRET</span>=<span class="number">4</span>SnT8OKdC9p8bL23a6KHRiPFfRfXJOQC5E4VExPTBaNcBg8Z</span><br><span class="line"><span class="attr">MEILI_MASTER_KEY</span>=fjJ+q1KEAg3Kxl3NxHbYKOhK1qB37RUK4VOpILyG5g6CsAWw</span><br><span class="line"><span class="attr">NEXTAUTH_URL</span>=http://192.168.0.197:<span class="number">3312</span></span><br></pre></td></tr></table></figure>
 
 <ul>
 <li><code>NEXTAUTH_SECRET</code> 和 <code>MEILI_MASTER_KEY</code>，可以通过在 <code>SSH</code> 客户端在命令行执行 <code>openssl rand -base64 36</code> 来生成</li>
@@ -583,7 +583,7 @@
 </ul>
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/images2024@main/picgo/2024/05/202406172158946.png"></p>
 <p>然后执行下面的命令</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 新建文件夹 hoarder 和 子目录</span></span><br><span class="line"><span class="built_in">mkdir</span> -p /volume1/docker/hoarder/&#123;data,meilisearch,redis&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment"># 进入 hoarder 目录</span></span><br><span class="line"><span class="built_in">cd</span> /volume1/docker/hoarder</span><br><span class="line"></span><br><span class="line"><span class="comment"># 将 docker-compose.yml 放入当前目录</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 一键启动</span></span><br><span class="line">docker-compose up -d</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 新建文件夹 hoarder 和 子目录</span></span><br><span class="line"><span class="built_in">mkdir</span> <span class="attr">-p</span> /volume1/docker/hoarder/&#123;data,meilisearch,redis&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment"># 进入 hoarder 目录</span></span><br><span class="line"><span class="built_in">cd</span> /volume1/docker/hoarder</span><br><span class="line"></span><br><span class="line"><span class="comment"># 将 docker-compose.yml 放入当前目录</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 一键启动</span></span><br><span class="line">docker-compose up <span class="attr">-d</span></span><br></pre></td></tr></table></figure>
 
 <h1 id="运行"><a href="#运行" class="headerlink" title="运行"></a>运行</h1><p>在浏览器中输入 <code>http://群晖IP:3312</code> 就能看到登录界面</p>
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/images2024@main/picgo/2024/05/202406181606608.png"></p>

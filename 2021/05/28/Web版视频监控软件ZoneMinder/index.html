@@ -32,7 +32,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://cdn.jsdelivr.net/gh/wbsu2003/gitnote-images@master/picgo/2021/0520210523222809.png">
 <meta property="article:published_time" content="2021-05-28T10:30:00.000Z">
-<meta property="article:modified_time" content="2026-12-15T03:55:51.290Z">
+<meta property="article:modified_time" content="2026-12-18T06:52:13.094Z">
 <meta property="article:author" content="杨浦老苏">
 <meta property="article:tag" content="docker">
 <meta property="article:tag" content="rtsp">
@@ -465,7 +465,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-12-15 11:55:51" itemprop="dateModified" datetime="2026-12-15T11:55:51+08:00">2026-12-15</time>
+      <time title="修改时间：2026-12-18 14:52:13" itemprop="dateModified" datetime="2026-12-18T14:52:13+08:00">2026-12-18</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -723,7 +723,7 @@
 <p>虽然只有一路，但是会导致  <code>/dev/shm</code> 在 80% 左右，老苏猜测可能是通过 <code>ffmpeg</code> 做了转码（将 <code>rtsp</code> 转为了 <code>rtmp</code>）</p>
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/gitnote-images@master/picgo/2021/0520210525194516.png"></p>
 <p>这么高的情况下，如果你接入第二路大概率是会失败的，所以比较好的办法是通过命令行来启动容器，因为命令行可以通过设置 <code>--shm-size=4096m</code> 来提高磁盘 I&#x2F;O 性能，这个值一般最大为内存的一半。</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">docker run -d --shm-size=2048m \</span><br><span class="line">    -v /volume1/docker/zoneminder/config:/config \</span><br><span class="line">	-v /volume1/docker/zoneminder/zm:/var/cache/zoneminder \</span><br><span class="line">	-e TZ=Asia/Shanghai \</span><br><span class="line">	-e ZM_DB_HOST=192.168.0.199 \</span><br><span class="line">	-e ZM_DB_NAME=zm \</span><br><span class="line">	-e ZM_DB_USER=zm \</span><br><span class="line">	-e ZM_DB_PASS=123456 \</span><br><span class="line">	-e ZM_DB_PORT=3306 \</span><br><span class="line">	--name quantumobject_docker-zoneminder1 \</span><br><span class="line">	-p 3380:80 \</span><br><span class="line">	quantumobject/docker-zoneminder:latest</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">docker run <span class="attr">-d</span> <span class="attr">--shm-size</span>=2048m \</span><br><span class="line">    <span class="attr">-v</span> /volume1/docker/zoneminder/config:/config \</span><br><span class="line">	<span class="attr">-v</span> /volume1/docker/zoneminder/zm:/var/cache/zoneminder \</span><br><span class="line">	<span class="attr">-e</span> TZ=Asia/Shanghai \</span><br><span class="line">	<span class="attr">-e</span> ZM_DB_HOST=192.168.0.199 \</span><br><span class="line">	<span class="attr">-e</span> ZM_DB_NAME=zm \</span><br><span class="line">	<span class="attr">-e</span> ZM_DB_USER=zm \</span><br><span class="line">	<span class="attr">-e</span> ZM_DB_PASS=123456 \</span><br><span class="line">	<span class="attr">-e</span> ZM_DB_PORT=3306 \</span><br><span class="line">	<span class="attr">--name</span> quantumobject_docker-zoneminder1 \</span><br><span class="line">	<span class="attr">-p</span> 3380:80 \</span><br><span class="line">	quantumobject/docker-zoneminder:latest</span><br></pre></td></tr></table></figure>
 
 <p> <code>/dev/shm</code> 现在在 1% 左右</p>
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/gitnote-images@master/picgo/2021/0520210525214230.png"></p>

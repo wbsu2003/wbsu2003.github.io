@@ -32,7 +32,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://cdn.jsdelivr.net/gh/wbsu2003/images2022@main/picgo/2022/02/202202061407297.png">
 <meta property="article:published_time" content="2022-03-16T02:30:00.000Z">
-<meta property="article:modified_time" content="2026-12-15T03:55:51.298Z">
+<meta property="article:modified_time" content="2026-12-18T06:52:13.100Z">
 <meta property="article:author" content="杨浦老苏">
 <meta property="article:tag" content="docker">
 <meta property="article:tag" content="homeassistant">
@@ -465,7 +465,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-12-15 11:55:51" itemprop="dateModified" datetime="2026-12-15T11:55:51+08:00">2026-12-15</time>
+      <time title="修改时间：2026-12-18 14:52:13" itemprop="dateModified" datetime="2026-12-18T14:52:13+08:00">2026-12-18</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -556,7 +556,7 @@
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/images2022@main/picgo/2022/02/202202051329347.png"></p>
 <p>接下来就是等待下载完成</p>
 <h1 id="安装"><a href="#安装" class="headerlink" title="安装"></a>安装</h1><h2 id="命令行-1"><a href="#命令行-1" class="headerlink" title="命令行"></a>命令行</h2><p>如果熟悉命令行，可能这是最快捷的安装方式，在 <code>SSH</code> 客户端的命令行中执行下面的命令即可</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 创建目录</span></span><br><span class="line"><span class="built_in">mkdir</span> -p /volume2/docker/grafana</span><br><span class="line"></span><br><span class="line"><span class="comment"># 或者直接安装</span></span><br><span class="line">docker run -d \</span><br><span class="line">--name=grafana \</span><br><span class="line">-p 3330:3000 \</span><br><span class="line">grafana/grafana</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 创建目录</span></span><br><span class="line"><span class="built_in">mkdir</span> <span class="attr">-p</span> /volume2/docker/grafana</span><br><span class="line"></span><br><span class="line"><span class="comment"># 或者直接安装</span></span><br><span class="line">docker run <span class="attr">-d</span> \</span><br><span class="line"><span class="attr">--name</span>=grafana \</span><br><span class="line"><span class="attr">-p</span> 3330:3000 \</span><br><span class="line">grafana/grafana</span><br></pre></td></tr></table></figure>
 
 <h2 id="portainer-1"><a href="#portainer-1" class="headerlink" title="portainer"></a>portainer</h2><p>直接用 <code>portainer</code> 来安装</p>
 <blockquote>
@@ -566,7 +566,7 @@
 <blockquote>
 <p>和 <code>grafana</code> 一样，不太好找，如果你熟悉命令行，安装会更快捷：</p>
 </blockquote>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 单机启动方式</span></span><br><span class="line">docker run -d \</span><br><span class="line">-p 9000:9000 \</span><br><span class="line">--restart=always \</span><br><span class="line">--name portainer \</span><br><span class="line">-v /var/run/docker.sock:/var/run/docker.sock \</span><br><span class="line">portainer/portainer-ce</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 单机启动方式</span></span><br><span class="line">docker run <span class="attr">-d</span> \</span><br><span class="line"><span class="attr">-p</span> 9000:9000 \</span><br><span class="line"><span class="attr">--restart</span>=always \</span><br><span class="line"><span class="attr">--name</span> portainer \</span><br><span class="line"><span class="attr">-v</span> /var/run/docker.sock:/var/run/docker.sock \</span><br><span class="line">portainer/portainer-ce</span><br></pre></td></tr></table></figure>
 
 <blockquote>
 <p>也可以在群晖管理器中通过 <code>从 URL 添加</code> ：<span class="exturl" data-url="aHR0cHM6Ly9odWIuZG9ja2VyLmNvbS9yL3BvcnRhaW5lci9wb3J0YWluZXItY2U=">https://hub.docker.com/r/portainer/portainer-ce<i class="fa fa-external-link-alt"></i></span> 来下载安装</p>
@@ -580,7 +580,7 @@
 </ul>
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/images2022@main/picgo/2022/01/202201181907755.png"></p>
 <h3 id="端口"><a href="#端口" class="headerlink" title="端口"></a>端口</h3><p>端口不冲突就行，不确定的话可以用命令查一下</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 查看端口占用</span></span><br><span class="line">netstat -tunlp | grep 端口号</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 查看端口占用</span></span><br><span class="line">netstat <span class="attr">-tunlp</span> | grep 端口号</span><br></pre></td></tr></table></figure>
 
 <p>点 <code>publish a new network port</code> 新建端口</p>
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/images2022@main/picgo/2022/01/202201181911887.png"></p>

@@ -32,7 +32,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://cdn.jsdelivr.net/gh/wbsu2003/images2022@main/picgo/2022/05/202205302302495.png">
 <meta property="article:published_time" content="2022-07-13T00:50:00.000Z">
-<meta property="article:modified_time" content="2026-12-15T03:55:51.302Z">
+<meta property="article:modified_time" content="2026-12-18T06:52:13.103Z">
 <meta property="article:author" content="杨浦老苏">
 <meta property="article:tag" content="Blog">
 <meta property="article:tag" content="docker">
@@ -465,7 +465,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-12-15 11:55:51" itemprop="dateModified" datetime="2026-12-15T11:55:51+08:00">2026-12-15</time>
+      <time title="修改时间：2026-12-18 14:52:13" itemprop="dateModified" datetime="2026-12-18T14:52:13+08:00">2026-12-18</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -546,10 +546,10 @@
 <h2 id="下载镜像"><a href="#下载镜像" class="headerlink" title="下载镜像"></a>下载镜像</h2><blockquote>
 <p>一定要下载带 <code>-ext</code> 的版本，否则安装 <code>themes</code> 可能会遇到 <code>TOCSS</code> 错误</p>
 </blockquote>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 下载镜像</span></span><br><span class="line">docker pull klakegg/hugo:latest-ext</span><br><span class="line"></span><br><span class="line"><span class="comment"># 新建文件夹 hugo 和 子目录</span></span><br><span class="line"><span class="built_in">mkdir</span> -p /volume2/docker/hugo/src</span><br><span class="line"></span><br><span class="line"><span class="comment"># 进入 hugo 目录</span></span><br><span class="line"><span class="built_in">cd</span> /volume2/docker/hugo</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 下载镜像</span></span><br><span class="line">docker pull klakegg/hugo:latest-ext</span><br><span class="line"></span><br><span class="line"><span class="comment"># 新建文件夹 hugo 和 子目录</span></span><br><span class="line"><span class="built_in">mkdir</span> <span class="attr">-p</span> /volume2/docker/hugo/src</span><br><span class="line"></span><br><span class="line"><span class="comment"># 进入 hugo 目录</span></span><br><span class="line"><span class="built_in">cd</span> /volume2/docker/hugo</span><br></pre></td></tr></table></figure>
 
 <h2 id="生成站点"><a href="#生成站点" class="headerlink" title="生成站点"></a>生成站点</h2><p>和 <code>hexo</code> 一样，也需要通过命令行来创建站点</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 创建一个新的 hugo 站点</span></span><br><span class="line">docker run --<span class="built_in">rm</span> -it \</span><br><span class="line">   -v $(<span class="built_in">pwd</span>)/src:/src \</span><br><span class="line">   klakegg/hugo:latest-ext \</span><br><span class="line">   <span class="string">&quot;new site . --force&quot;</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 创建一个新的 hugo 站点</span></span><br><span class="line">docker run <span class="attr">--rm</span> <span class="attr">-it</span> \</span><br><span class="line">   <span class="attr">-v</span> $(<span class="built_in">pwd</span>)/src:/src \</span><br><span class="line">   klakegg/hugo:latest-ext \</span><br><span class="line">   <span class="string">&quot;new site . --force&quot;</span></span><br></pre></td></tr></table></figure>
 
 <blockquote>
 <p>【注意】：截图不是基于 <code>-ext</code> 的版本，但是效果是一样的，从侧面也反映了老苏确实踩了坑   &#128514;</p>
@@ -558,7 +558,7 @@
 <p>这个时候，<code>src</code> 目录中会出现文件</p>
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/images2022@main/picgo/2022/05/202205162324838.png"></p>
 <h2 id="新建文章"><a href="#新建文章" class="headerlink" title="新建文章"></a>新建文章</h2><p>开始建第一篇文章</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 新建第一个帖子</span></span><br><span class="line">docker run --<span class="built_in">rm</span> -it \</span><br><span class="line">   -v $(<span class="built_in">pwd</span>)/src:/src \</span><br><span class="line">   klakegg/hugo:latest-ext \</span><br><span class="line">   <span class="string">&quot;new posts/first_post.md&quot;</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 新建第一个帖子</span></span><br><span class="line">docker run <span class="attr">--rm</span> <span class="attr">-it</span> \</span><br><span class="line">   <span class="attr">-v</span> $(<span class="built_in">pwd</span>)/src:/src \</span><br><span class="line">   klakegg/hugo:latest-ext \</span><br><span class="line">   <span class="string">&quot;new posts/first_post.md&quot;</span></span><br></pre></td></tr></table></figure>
 
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/images2022@main/picgo/2022/05/202205311050517.png"></p>
 <p>对比之前，又多了一些</p>
@@ -571,7 +571,7 @@
 <figure class="highlight markdown"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">你好，hugo</span><br><span class="line"></span><br><span class="line">![](<span class="link">https://cdn.jsdelivr.net/gh/wbsu2003/images2022@main/picgo/2022/05/202205162339779.png</span>)</span><br></pre></td></tr></table></figure>
 
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/images2022@main/picgo/2022/05/202205292233032.png"></p>
-<h2 id="关于页面"><a href="#关于页面" class="headerlink" title="关于页面"></a>关于页面</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 新建 about</span></span><br><span class="line">docker run --<span class="built_in">rm</span> -it \</span><br><span class="line">   -v $(<span class="built_in">pwd</span>)/src:/src \</span><br><span class="line">   klakegg/hugo:latest-ext \</span><br><span class="line">   <span class="string">&quot;new about/_index.md&quot;</span></span><br></pre></td></tr></table></figure>
+<h2 id="关于页面"><a href="#关于页面" class="headerlink" title="关于页面"></a>关于页面</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 新建 about</span></span><br><span class="line">docker run <span class="attr">--rm</span> <span class="attr">-it</span> \</span><br><span class="line">   <span class="attr">-v</span> $(<span class="built_in">pwd</span>)/src:/src \</span><br><span class="line">   klakegg/hugo:latest-ext \</span><br><span class="line">   <span class="string">&quot;new about/_index.md&quot;</span></span><br></pre></td></tr></table></figure>
 
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/images2022@main/picgo/2022/05/202205311057444.png"></p>
 <p>同样需要将 <code>draft: true</code> 改为 <code>draft: false</code></p>
@@ -596,7 +596,7 @@
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 将配置文件替换为主题的配置文件</span></span><br><span class="line"><span class="built_in">rm</span> config.toml &amp;&amp; <span class="built_in">cp</span> src/themes/meme/config-examples/zh-cn/config.toml src/config.toml</span><br></pre></td></tr></table></figure>
 
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/images2022@main/picgo/2022/05/202205311112937.png"></p>
-<h2 id="启动服务"><a href="#启动服务" class="headerlink" title="启动服务"></a>启动服务</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 启动服务</span></span><br><span class="line">docker run --<span class="built_in">rm</span> -it \</span><br><span class="line">  -v $(<span class="built_in">pwd</span>)/src:/src \</span><br><span class="line">  -p 1313:1313 \</span><br><span class="line">  klakegg/hugo:latest-ext \</span><br><span class="line">  server</span><br></pre></td></tr></table></figure>
+<h2 id="启动服务"><a href="#启动服务" class="headerlink" title="启动服务"></a>启动服务</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 启动服务</span></span><br><span class="line">docker run <span class="attr">--rm</span> <span class="attr">-it</span> \</span><br><span class="line">  <span class="attr">-v</span> $(<span class="built_in">pwd</span>)/src:/src \</span><br><span class="line">  <span class="attr">-p</span> 1313:1313 \</span><br><span class="line">  klakegg/hugo:latest-ext \</span><br><span class="line">  server</span><br></pre></td></tr></table></figure>
 
 <blockquote>
 <p>需要注意的是，这只是调试模式</p>
@@ -619,7 +619,7 @@
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/images2022@main/picgo/2022/05/202205301326171.png"></p>
 <p>看起来似乎并没有影响使用，和使用 <code>http://群晖IP:1313</code> 访问并没有什么区别。不过这种方式只是用来预览的调试模式，并不是正确的使用方式。</p>
 <p>老苏觉得正确的方式应该是生成静态 <code>HTML</code> 文件</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 生成静态文件</span></span><br><span class="line">docker run --<span class="built_in">rm</span> -it \</span><br><span class="line">  -v $(<span class="built_in">pwd</span>)/src:/src \</span><br><span class="line">  klakegg/hugo:latest-ext </span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 生成静态文件</span></span><br><span class="line">docker run <span class="attr">--rm</span> <span class="attr">-it</span> \</span><br><span class="line">  <span class="attr">-v</span> $(<span class="built_in">pwd</span>)/src:/src \</span><br><span class="line">  klakegg/hugo:latest-ext </span><br></pre></td></tr></table></figure>
 
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/images2022@main/picgo/2022/05/202205301734193.png"></p>
 <p>然后将 <code>src/public</code> 目录中生成好的站点静态文件，发布、托管到 <code>Web 服务器</code>，可以选择的方式有很多：</p>
@@ -629,7 +629,7 @@
 <li>基于 <code>nginx</code> 容器搭建的 <code>Web 服务器</code></li>
 </ul>
 <h2 id="其他命令"><a href="#其他命令" class="headerlink" title="其他命令"></a>其他命令</h2><p>当然，<code>Hugo</code> 容器还有个更方便的 <code>shell</code> 模式，这种模式下你可以在一个界面完成上面的所有操作</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 启动 shell</span></span><br><span class="line">docker run --<span class="built_in">rm</span> -it \</span><br><span class="line">  -v $(<span class="built_in">pwd</span>)/src:/src \</span><br><span class="line">  klakegg/hugo:latest-ext \</span><br><span class="line">  shell</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 启动 shell</span></span><br><span class="line">docker run <span class="attr">--rm</span> <span class="attr">-it</span> \</span><br><span class="line">  <span class="attr">-v</span> $(<span class="built_in">pwd</span>)/src:/src \</span><br><span class="line">  klakegg/hugo:latest-ext \</span><br><span class="line">  shell</span><br></pre></td></tr></table></figure>
 
 <p>要生成静态文件，只要输入 <code>hugo</code> 就可以了</p>
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/images2022@main/picgo/2022/05/202205311204852.png"></p>

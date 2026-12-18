@@ -32,7 +32,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://cdn.jsdelivr.net/gh/wbsu2003/images2025@main/picgo/2025/03/202503181752422.png">
 <meta property="article:published_time" content="2025-03-22T04:50:00.000Z">
-<meta property="article:modified_time" content="2026-12-15T03:55:51.338Z">
+<meta property="article:modified_time" content="2026-12-18T06:52:13.132Z">
 <meta property="article:author" content="杨浦老苏">
 <meta property="article:tag" content="docker">
 <meta property="article:tag" content="群晖">
@@ -464,7 +464,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-12-15 11:55:51" itemprop="dateModified" datetime="2026-12-15T11:55:51+08:00">2026-12-15</time>
+      <time title="修改时间：2026-12-18 14:52:13" itemprop="dateModified" datetime="2026-12-18T14:52:13+08:00">2026-12-18</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -554,14 +554,14 @@
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/images2025@main/picgo/2025/03/202503181006818.png"></p>
 <p><code>Cup</code> 支持通过 <code>CLI</code> 和 <code>Web</code> 界面两种模式检查您的容器</p>
 <h2 id="CLI-模式"><a href="#CLI-模式" class="headerlink" title="CLI 模式"></a>CLI 模式</h2><p>可以通过 <code>check</code> 命令检查所有的更新</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 检查所有更新</span></span><br><span class="line">docker run -it \</span><br><span class="line">   -v /var/run/docker.sock:/var/run/docker.sock \</span><br><span class="line">   ghcr.io/sergi0g/cup \</span><br><span class="line">   check </span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 检查所有更新</span></span><br><span class="line">docker run <span class="attr">-it</span> \</span><br><span class="line">   <span class="attr">-v</span> /var/run/docker.sock:/var/run/docker.sock \</span><br><span class="line">   ghcr.io/sergi0g/cup \</span><br><span class="line">   check </span><br></pre></td></tr></table></figure>
 
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/images2025@main/picgo/2025/03/202503181029904.gif"></p>
 <p>也可以指定检查某个容器</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 检查指定容器的更新</span></span><br><span class="line">docker run -it \</span><br><span class="line">   -v /var/run/docker.sock:/var/run/docker.sock \</span><br><span class="line">   ghcr.io/sergi0g/cup \</span><br><span class="line">   check ghcr.io/sergi0g/cup:latest</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 检查指定容器的更新</span></span><br><span class="line">docker run <span class="attr">-it</span> \</span><br><span class="line">   <span class="attr">-v</span> /var/run/docker.sock:/var/run/docker.sock \</span><br><span class="line">   ghcr.io/sergi0g/cup \</span><br><span class="line">   check ghcr.io/sergi0g/cup:latest</span><br></pre></td></tr></table></figure>
 
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/images2025@main/picgo/2025/03/202503181201310.png"></p>
-<h2 id="Web-模式"><a href="#Web-模式" class="headerlink" title="Web 模式"></a>Web 模式</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 运行容器（Server）</span></span><br><span class="line">docker run -it \</span><br><span class="line">   -p 9055:9000 \</span><br><span class="line">   -v /var/run/docker.sock:/var/run/docker.sock \</span><br><span class="line">   ghcr.io/sergi0g/cup \</span><br><span class="line">   serve -p 9000</span><br></pre></td></tr></table></figure>
+<h2 id="Web-模式"><a href="#Web-模式" class="headerlink" title="Web 模式"></a>Web 模式</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 运行容器（Server）</span></span><br><span class="line">docker run <span class="attr">-it</span> \</span><br><span class="line">   <span class="attr">-p</span> 9055:9000 \</span><br><span class="line">   <span class="attr">-v</span> /var/run/docker.sock:/var/run/docker.sock \</span><br><span class="line">   ghcr.io/sergi0g/cup \</span><br><span class="line">   serve <span class="attr">-p</span> 9000</span><br></pre></td></tr></table></figure>
 
 <p>在浏览器中输入 <code>http://群晖IP:9055</code> 就能看到主界面</p>
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/images2025@main/picgo/2025/03/202503180921149.png"></p>

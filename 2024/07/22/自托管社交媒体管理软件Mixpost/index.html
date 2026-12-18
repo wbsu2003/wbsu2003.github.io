@@ -32,7 +32,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://cdn.jsdelivr.net/gh/wbsu2003/images2024@main/picgo/2024/07/202407211634664.png">
 <meta property="article:published_time" content="2024-07-22T01:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-15T03:55:51.334Z">
+<meta property="article:modified_time" content="2026-12-18T06:52:13.129Z">
 <meta property="article:author" content="杨浦老苏">
 <meta property="article:tag" content="docker">
 <meta property="article:tag" content="社交">
@@ -464,7 +464,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-12-15 11:55:51" itemprop="dateModified" datetime="2026-12-15T11:55:51+08:00">2026-12-15</time>
+      <time title="修改时间：2026-12-18 14:52:13" itemprop="dateModified" datetime="2026-12-18T14:52:13+08:00">2026-12-18</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -607,7 +607,7 @@
 
 <p>为了省事，数据库老苏没用 <code>mysql/mysql-server:8.0</code>，而是用了机器中已有的 <code>mysql:8.0</code>，这两个镜像有什么区别？是否会导致问题，老苏也不是太清楚。如果不放心，建议还是更换成官方要求的镜像吧</p>
 <p>然后执行下面的命令</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 新建文件夹 mixpost 和 子目录</span></span><br><span class="line"><span class="built_in">mkdir</span> -p /volume1/docker/mixpost/&#123;logs,mysql,redis,storage&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment"># 进入 mixpost 目录</span></span><br><span class="line"><span class="built_in">cd</span> /volume1/docker/mixpost</span><br><span class="line"></span><br><span class="line"><span class="comment"># 修改目录权限</span></span><br><span class="line"><span class="built_in">chmod</span> -R 775 storage</span><br><span class="line"></span><br><span class="line"><span class="comment"># 将 docker-compose.yml 放入当前目录</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 一键启动</span></span><br><span class="line">docker-compose --env-file env.txt up -d</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 新建文件夹 mixpost 和 子目录</span></span><br><span class="line"><span class="built_in">mkdir</span> <span class="attr">-p</span> /volume1/docker/mixpost/&#123;logs,mysql,redis,storage&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment"># 进入 mixpost 目录</span></span><br><span class="line"><span class="built_in">cd</span> /volume1/docker/mixpost</span><br><span class="line"></span><br><span class="line"><span class="comment"># 修改目录权限</span></span><br><span class="line"><span class="built_in">chmod</span> <span class="attr">-R</span> 775 storage</span><br><span class="line"></span><br><span class="line"><span class="comment"># 将 docker-compose.yml 放入当前目录</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 一键启动</span></span><br><span class="line">docker-compose <span class="attr">--env-file</span> env.txt up <span class="attr">-d</span></span><br></pre></td></tr></table></figure>
 
 <h1 id="运行"><a href="#运行" class="headerlink" title="运行"></a>运行</h1><p>按我们前面 <code>APP_DOMAIN</code> 中的设置，在浏览器中输入 <code>https://域名</code> 就能看到登录界面</p>
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/images2024@main/picgo/2024/07/202407201308330.png"></p>
@@ -615,7 +615,7 @@
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">Email：admin@example.com</span><br><span class="line">Password：changeme</span><br></pre></td></tr></table></figure>
 
 <p>如果你想用自己的用户名登录，可以执行下面的操作</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 进入容器  </span></span><br><span class="line">docker <span class="built_in">exec</span> --user root -it mixpost-app /bin/bash  </span><br><span class="line"></span><br><span class="line"><span class="comment"># 创建一个用户</span></span><br><span class="line">php artisan mixpost-auth:create</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 进入容器  </span></span><br><span class="line">docker <span class="built_in">exec</span> <span class="attr">--user</span> root <span class="attr">-it</span> mixpost-app /bin/bash  </span><br><span class="line"></span><br><span class="line"><span class="comment"># 创建一个用户</span></span><br><span class="line">php artisan mixpost-auth:create</span><br></pre></td></tr></table></figure>
 
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/images2024@main/picgo/2024/07/202407211247077.png"></p>
 <p>登录成功后的主界面</p>
@@ -652,7 +652,7 @@
 <p>经查  <code>laravel.log</code> ，显示是数据库 <code>Connection refused</code>，说明数据库没有连上，需要检查 <code>DB_HOST</code> 、<code>DB_PORT</code> 等数据库的相关设置是否正确</p>
 <h2 id="登录失败"><a href="#登录失败" class="headerlink" title="登录失败"></a>登录失败</h2><p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/images2024@main/picgo/2024/07/202407211241334.png"></p>
 <p>这个说明数据库连接没问题，但是数据库中没有相应的表单和记录，原因不清楚，可以进容器做 <code>migrate</code></p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 进入容器  </span></span><br><span class="line">docker <span class="built_in">exec</span> --user root -it mixpost-app /bin/bash  </span><br><span class="line">  </span><br><span class="line"><span class="comment"># 运行数据库迁移  </span></span><br><span class="line">php artisan migrate</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 进入容器  </span></span><br><span class="line">docker <span class="built_in">exec</span> <span class="attr">--user</span> root <span class="attr">-it</span> mixpost-app /bin/bash  </span><br><span class="line">  </span><br><span class="line"><span class="comment"># 运行数据库迁移  </span></span><br><span class="line">php artisan migrate</span><br></pre></td></tr></table></figure>
 
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/images2024@main/picgo/2024/07/202407202005339.png"></p>
 <p>老苏只能列一些自己遇到的问题，其他的请查阅官方的问题排查指南：<span class="exturl" data-url="aHR0cHM6Ly9kb2NzLm1peHBvc3QuYXBwL3Ryb3VibGVzaG9vdGluZy8=">https://docs.mixpost.app/troubleshooting/<i class="fa fa-external-link-alt"></i></span></p>

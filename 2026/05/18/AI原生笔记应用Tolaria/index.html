@@ -32,7 +32,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://cdn.jsdelivr.net/gh/wbsu2003/images2026@main/picgo/2026/05/202605181100515.png">
 <meta property="article:published_time" content="2026-05-18T03:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-15T03:55:51.351Z">
+<meta property="article:modified_time" content="2026-12-18T06:52:13.143Z">
 <meta property="article:author" content="杨浦老苏">
 <meta property="article:tag" content="AI">
 <meta property="article:tag" content="markdown">
@@ -465,7 +465,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-12-15 11:55:51" itemprop="dateModified" datetime="2026-12-15T11:55:51+08:00">2026-12-15</time>
+      <time title="修改时间：2026-12-18 14:52:13" itemprop="dateModified" datetime="2026-12-18T14:52:13+08:00">2026-12-18</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -632,7 +632,7 @@
 <p>两者并不互斥：vault 文件格式高度兼容（都是 markdown + YAML），可以在两个 app 之间切换。我自己的体验是 <strong>Tolaria 在”AI 直接操作笔记”这件事上做得显著更深</strong>，而 Obsidian 在”细节插件”这件事上仍然遥遥领先。</p>
 <h1 id="安装"><a href="#安装" class="headerlink" title="安装"></a>安装</h1><p>Tolaria 是 Tauri 桌面应用（Rust + React），跨平台支持 macOS、Windows、Linux 三大主流系统。</p>
 <h2 id="macOS"><a href="#macOS" class="headerlink" title="macOS"></a>macOS</h2><p><strong>方式一：Homebrew（推荐）</strong></p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">brew install --cask tolaria</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">brew install <span class="attr">--cask</span> tolaria</span><br></pre></td></tr></table></figure>
 
 <p><strong>方式二：官方 dmg 下载</strong></p>
 <ul>
@@ -717,7 +717,7 @@
 <p>任选其一安装即可，Tolaria 启动时自动扫描 <code>where claude</code> &#x2F; <code>where opencode</code> 等 + 一组硬编码候选目录（如 <code>~/.local/bin/</code>、<code>~/.npm-global/bin/</code>、<code>AppData/Roaming/npm/</code> 等）。</p>
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/images2026@main/picgo/2026/05/202605181033400.png"></p>
 <p><strong>安装示例</strong>（任选一个用 npm 全局装）：</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">npm install -g @anthropic-ai/claude-code   <span class="comment"># 或</span></span><br><span class="line">npm install -g opencode-ai                  <span class="comment"># 或</span></span><br><span class="line">npm install -g @google/gemini-cli</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">npm install <span class="attr">-g</span> @anthropic-ai/claude-code   <span class="comment"># 或</span></span><br><span class="line">npm install <span class="attr">-g</span> opencode-ai                  <span class="comment"># 或</span></span><br><span class="line">npm install <span class="attr">-g</span> @google/gemini-cli</span><br></pre></td></tr></table></figure>
 
 <p>装完后在 CLI 里跑一次 <code>claude auth login</code> &#x2F; <code>opencode auth login</code> &#x2F; 启动 <code>gemini</code> 完成 OAuth 登录。然后<strong>重启 Tolaria</strong>，AI 面板的状态栏会显示”AI Agents”徽章，列出已识别的代理。</p>
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/images2026@main/picgo/2026/05/202605181036277.png"></p>
@@ -739,7 +739,7 @@
 <p>Gemini CLI 仍是经典 npm shim 格式（<code>.cmd</code> → <code>gemini-cli/bundle/gemini.js</code>），所以走得通。</p>
 <p><strong>临时解决方案</strong>：</p>
 <p>让 Tolaria 直接找到 <code>.exe</code> 而不是 <code>.cmd</code>。把 npm 包内的 <code>.exe</code> 复制一份到 Tolaria 会扫的候选目录 <code>~/.local/bin/</code>：</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">mkdir</span> -p ~/.local/bin</span><br><span class="line"><span class="built_in">cp</span> <span class="string">&quot;C:/nvm4w/nodejs/node_modules/@anthropic-ai/claude-code/bin/claude.exe&quot;</span> ~/.local/bin/</span><br><span class="line"><span class="built_in">cp</span> <span class="string">&quot;C:/nvm4w/nodejs/node_modules/opencode-ai/bin/opencode.exe&quot;</span> ~/.local/bin/</span><br><span class="line"></span><br><span class="line"><span class="comment"># 屏蔽掉原 .cmd（让 Tolaria 不会优先命中它）</span></span><br><span class="line"><span class="built_in">mv</span> C:/nvm4w/nodejs/claude.cmd C:/nvm4w/nodejs/claude.cmd.disabled</span><br><span class="line"><span class="built_in">mv</span> C:/nvm4w/nodejs/opencode.cmd C:/nvm4w/nodejs/opencode.cmd.disabled</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">mkdir</span> <span class="attr">-p</span> ~/.local/bin</span><br><span class="line"><span class="built_in">cp</span> <span class="string">&quot;C:/nvm4w/nodejs/node_modules/@anthropic-ai/claude-code/bin/claude.exe&quot;</span> ~/.local/bin/</span><br><span class="line"><span class="built_in">cp</span> <span class="string">&quot;C:/nvm4w/nodejs/node_modules/opencode-ai/bin/opencode.exe&quot;</span> ~/.local/bin/</span><br><span class="line"></span><br><span class="line"><span class="comment"># 屏蔽掉原 .cmd（让 Tolaria 不会优先命中它）</span></span><br><span class="line"><span class="built_in">mv</span> C:/nvm4w/nodejs/claude.cmd C:/nvm4w/nodejs/claude.cmd.disabled</span><br><span class="line"><span class="built_in">mv</span> C:/nvm4w/nodejs/opencode.cmd C:/nvm4w/nodejs/opencode.cmd.disabled</span><br></pre></td></tr></table></figure>
 
 <p>重启 Tolaria 即可。<strong>不需要修改系统 PATH</strong> ——Tolaria 自己会扫 <code>~/.local/bin/claude.exe</code> 候选路径。</p>
 <h3 id="坑二：OpenCode-报-“exit-code-1”"><a href="#坑二：OpenCode-报-“exit-code-1”" class="headerlink" title="坑二：OpenCode 报 “exit code: 1”"></a>坑二：OpenCode 报 “exit code: 1”</h3><p>修完坑一之后 OpenCode 能启动了，但实际调用可能报：</p>

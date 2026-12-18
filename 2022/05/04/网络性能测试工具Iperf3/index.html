@@ -32,7 +32,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://cdn.jsdelivr.net/gh/wbsu2003/images2022@main/picgo/2022/03/202203201511342.png">
 <meta property="article:published_time" content="2022-05-04T02:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-15T03:55:51.307Z">
+<meta property="article:modified_time" content="2026-12-18T06:52:13.107Z">
 <meta property="article:author" content="杨浦老苏">
 <meta property="article:tag" content="docker">
 <meta property="article:tag" content="群晖">
@@ -463,7 +463,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-12-15 11:55:51" itemprop="dateModified" datetime="2026-12-15T11:55:51+08:00">2026-12-15</time>
+      <time title="修改时间：2026-12-18 14:52:13" itemprop="dateModified" datetime="2026-12-18T14:52:13+08:00">2026-12-18</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -540,7 +540,7 @@
 <p>在注册表中搜索 <code>iperf3</code> ，选择第一个 <code>networkstatic/iperf3</code>，双击直接下载</p>
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/images2022@main/picgo/2022/03/202203201114324.png"></p>
 <h2 id="端口"><a href="#端口" class="headerlink" title="端口"></a>端口</h2><p>本地端口不冲突就行，不确定的话可以用命令查一下</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 查看端口占用</span></span><br><span class="line">netstat -tunlp | grep 端口号</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 查看端口占用</span></span><br><span class="line">netstat <span class="attr">-tunlp</span> | grep 端口号</span><br></pre></td></tr></table></figure>
 
 <table>
 <thead>
@@ -560,14 +560,14 @@
 <h2 id="环境"><a href="#环境" class="headerlink" title="环境"></a>环境</h2><p>需要在命令中输入 <code>-s</code>，表示以 <code>server</code> 模式运行</p>
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/images2022@main/picgo/2022/03/202203201223234.png"></p>
 <h1 id="命令行安装"><a href="#命令行安装" class="headerlink" title="命令行安装"></a>命令行安装</h1><p>作为工具，一般都是 <code>即开即用，用完即走</code>，所以命令行加上了 <code>--rm</code> 参数，当你退出时容器会自动删除。</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 启动容器，退出交互后会删除容器</span></span><br><span class="line">docker run -it \</span><br><span class="line">   --<span class="built_in">rm</span> \</span><br><span class="line">   --name=iperf3-server \</span><br><span class="line">   -p 5201:5201 \</span><br><span class="line">   networkstatic/iperf3 \</span><br><span class="line">   -s</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 启动容器，退出交互后会删除容器</span></span><br><span class="line">docker run <span class="attr">-it</span> \</span><br><span class="line">   <span class="attr">--rm</span> \</span><br><span class="line">   <span class="attr">--name</span>=iperf3-server \</span><br><span class="line">   <span class="attr">-p</span> 5201:5201 \</span><br><span class="line">   networkstatic/iperf3 \</span><br><span class="line">   <span class="attr">-s</span></span><br></pre></td></tr></table></figure>
 
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/images2022@main/picgo/2022/03/202203201241306.png"></p>
 <p>如果你希望容器一直存在，可以取消 <code>--rm</code> 参数</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 启动容器，退出交互后容器会停止</span></span><br><span class="line">docker run -it \</span><br><span class="line">   --name=iperf3-server \</span><br><span class="line">   -p 5201:5201 \</span><br><span class="line">   networkstatic/iperf3 \</span><br><span class="line">   -s</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 启动容器，退出交互后容器会停止</span></span><br><span class="line">docker run <span class="attr">-it</span> \</span><br><span class="line">   <span class="attr">--name</span>=iperf3-server \</span><br><span class="line">   <span class="attr">-p</span> 5201:5201 \</span><br><span class="line">   networkstatic/iperf3 \</span><br><span class="line">   <span class="attr">-s</span></span><br></pre></td></tr></table></figure>
 
 <p>如果你不需要交互，可以将 <code>-it</code> 改为 <code>-d</code> ，这下就跟群晖 <code>docker</code> 安装是一样的了 </p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 启动容器</span></span><br><span class="line">docker run -d \</span><br><span class="line">   --name=iperf3-server \</span><br><span class="line">   -p 5201:5201 \</span><br><span class="line">   networkstatic/iperf3 \</span><br><span class="line">   -s</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 启动容器</span></span><br><span class="line">docker run <span class="attr">-d</span> \</span><br><span class="line">   <span class="attr">--name</span>=iperf3-server \</span><br><span class="line">   <span class="attr">-p</span> 5201:5201 \</span><br><span class="line">   networkstatic/iperf3 \</span><br><span class="line">   <span class="attr">-s</span></span><br></pre></td></tr></table></figure>
 
 <h1 id="运行"><a href="#运行" class="headerlink" title="运行"></a>运行</h1><p>和以往的不同，<code>Server</code>端并不能在浏览器中输入 <code>http://群晖IP:5201</code> 看到主界面，只能在日志中看到服务正在侦听 <code>5201</code> 端口，还需要我们运行 <code>Client</code> 端才行</p>
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/images2022@main/picgo/2022/03/202203201230433.png"></p>
@@ -577,10 +577,10 @@
 <p>解压后在 <code>CMD</code> 模式下运行</p>
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/images2022@main/picgo/2022/03/202203201304932.png"></p>
 <h2 id="简单测试"><a href="#简单测试" class="headerlink" title="简单测试"></a>简单测试</h2><p>测试台式机和群晖之间的带宽，采用的有线网络，群晖和客户端主机都是千兆网卡，中间的路由是电信的 <code>磊科MG1200AC</code></p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">iperf3 -c 群晖IP</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">iperf3 <span class="attr">-c</span> 群晖IP</span><br></pre></td></tr></table></figure>
 
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/images2022@main/picgo/2022/03/202203201311071.png"></p>
-<h2 id="常用命令"><a href="#常用命令" class="headerlink" title="常用命令"></a>常用命令</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">-c    表示以客户端启动，并在后面填写服务端的 IP 地址；</span><br><span class="line">-p    指定端口号，需要和服务端指定的端口号一致；</span><br><span class="line">-t    可以指定传输测试的持续时间, Iperf 在指定的时间内，重复的发送指定长度的数据包，默认是 10 秒钟.</span><br><span class="line">-u    指定测试 UDP 协议;</span><br><span class="line"></span><br><span class="line">-i    设置每次报告之间的时间间隔，单位为秒，如果设置为非零值，就会按照此时间间隔输出测试报告，默认值为零；</span><br><span class="line">-f    指定带宽单位;</span><br><span class="line"></span><br><span class="line">-J    来输出 JSON 格式测试结果;</span><br><span class="line">-R    反向传输,缺省 iperf3 使用上传模式： Client 负责发送数据， Server 负责接收；如果需要测试下载速度，则在 Client 侧使用 -R 参数即可;</span><br><span class="line"></span><br><span class="line">--logfile    参数可以将输出的测试结果储存至文件中;</span><br></pre></td></tr></table></figure>
+<h2 id="常用命令"><a href="#常用命令" class="headerlink" title="常用命令"></a>常用命令</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">-c    表示以客户端启动，并在后面填写服务端的 IP 地址；</span><br><span class="line"><span class="attr">-p</span>    指定端口号，需要和服务端指定的端口号一致；</span><br><span class="line"><span class="attr">-t</span>    可以指定传输测试的持续时间, Iperf 在指定的时间内，重复的发送指定长度的数据包，默认是 10 秒钟.</span><br><span class="line"><span class="attr">-u</span>    指定测试 UDP 协议;</span><br><span class="line"></span><br><span class="line"><span class="attr">-i</span>    设置每次报告之间的时间间隔，单位为秒，如果设置为非零值，就会按照此时间间隔输出测试报告，默认值为零；</span><br><span class="line"><span class="attr">-f</span>    指定带宽单位;</span><br><span class="line"></span><br><span class="line"><span class="attr">-J</span>    来输出 JSON 格式测试结果;</span><br><span class="line"><span class="attr">-R</span>    反向传输,缺省 iperf3 使用上传模式： Client 负责发送数据， Server 负责接收；如果需要测试下载速度，则在 Client 侧使用 <span class="attr">-R</span> 参数即可;</span><br><span class="line"></span><br><span class="line"><span class="attr">--logfile</span>    参数可以将输出的测试结果储存至文件中;</span><br></pre></td></tr></table></figure>
 
 
 <h1 id="参考文档"><a href="#参考文档" class="headerlink" title="参考文档"></a>参考文档</h1><blockquote>

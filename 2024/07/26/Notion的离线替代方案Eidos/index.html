@@ -32,7 +32,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://cdn.jsdelivr.net/gh/wbsu2003/images2024@main/picgo/2024/07/202407251952316.png">
 <meta property="article:published_time" content="2024-07-26T00:50:00.000Z">
-<meta property="article:modified_time" content="2026-12-15T03:55:51.323Z">
+<meta property="article:modified_time" content="2026-12-18T06:52:13.120Z">
 <meta property="article:author" content="杨浦老苏">
 <meta property="article:tag" content="AI">
 <meta property="article:tag" content="docker">
@@ -466,7 +466,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-12-15 11:55:51" itemprop="dateModified" datetime="2026-12-15T11:55:51+08:00">2026-12-15</time>
+      <time title="修改时间：2026-12-18 14:52:13" itemprop="dateModified" datetime="2026-12-18T14:52:13+08:00">2026-12-18</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -576,13 +576,13 @@
 </blockquote>
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/images2024@main/picgo/2024/07/202407171624920.png"></p>
 <h2 id="docker-cli-安装"><a href="#docker-cli-安装" class="headerlink" title="docker cli 安装"></a>docker cli 安装</h2><p>如果你熟悉命令行，可能用 <code>docker cli</code> 更快捷</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 运行容器</span></span><br><span class="line">docker run -d \</span><br><span class="line">   --restart unless-stopped \</span><br><span class="line">   --name eidos \</span><br><span class="line">   -p 4495:80 \</span><br><span class="line">   ghcr.io/mayneyao/eidos</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 运行容器</span></span><br><span class="line">docker run <span class="attr">-d</span> \</span><br><span class="line">   <span class="attr">--restart</span> unless-stopped \</span><br><span class="line">   <span class="attr">--name</span> eidos \</span><br><span class="line">   <span class="attr">-p</span> 4495:80 \</span><br><span class="line">   ghcr.io/mayneyao/eidos</span><br></pre></td></tr></table></figure>
 
 <h2 id="docker-compose-安装"><a href="#docker-compose-安装" class="headerlink" title="docker-compose 安装"></a>docker-compose 安装</h2><p>也可以用 <code>docker-compose</code> 安装，将下面的内容保存为 <code>docker-compose.yml</code> 文件</p>
 <figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">version:</span> <span class="string">&#x27;3&#x27;</span></span><br><span class="line"></span><br><span class="line"><span class="attr">services:</span></span><br><span class="line">  <span class="attr">eidos:</span></span><br><span class="line">    <span class="attr">image:</span> <span class="string">ghcr.io/mayneyao/eidos</span></span><br><span class="line">    <span class="attr">container_name:</span> <span class="string">eidos</span></span><br><span class="line">    <span class="attr">restart:</span> <span class="string">unless-stopped</span></span><br><span class="line">    <span class="attr">ports:</span></span><br><span class="line">      <span class="bullet">-</span> <span class="number">4495</span><span class="string">:80</span></span><br></pre></td></tr></table></figure>
 
 <p>然后执行下面的命令</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 新建文件夹 eidos </span></span><br><span class="line"><span class="built_in">mkdir</span> -p /volume1/docker/eidos</span><br><span class="line"></span><br><span class="line"><span class="comment"># 进入 eidos 目录</span></span><br><span class="line"><span class="built_in">cd</span> /volume1/docker/eidos</span><br><span class="line"></span><br><span class="line"><span class="comment"># 将 docker-compose.yml 放入当前目录</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 一键启动</span></span><br><span class="line">docker-compose up -d</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 新建文件夹 eidos </span></span><br><span class="line"><span class="built_in">mkdir</span> <span class="attr">-p</span> /volume1/docker/eidos</span><br><span class="line"></span><br><span class="line"><span class="comment"># 进入 eidos 目录</span></span><br><span class="line"><span class="built_in">cd</span> /volume1/docker/eidos</span><br><span class="line"></span><br><span class="line"><span class="comment"># 将 docker-compose.yml 放入当前目录</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 一键启动</span></span><br><span class="line">docker-compose up <span class="attr">-d</span></span><br></pre></td></tr></table></figure>
 
 <h1 id="反向代理"><a href="#反向代理" class="headerlink" title="反向代理"></a>反向代理</h1><p>安装完成后，如果直接用 <code>IP</code> 访问，虽然能看到界面，但是 <code>Create New</code> 新建数据库会卡住</p>
 <p>另外老苏还要测试基于 <code>One API</code> 的大模型，所以本文采用了<code>cloudflared + npm</code> 方案，实现了可公网访问的反向代理</p>

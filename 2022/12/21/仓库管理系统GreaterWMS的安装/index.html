@@ -32,7 +32,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://cdn.jsdelivr.net/gh/wbsu2003/images2022@main/picgo/2022/12/202212202051963.png">
 <meta property="article:published_time" content="2022-12-21T00:40:00.000Z">
-<meta property="article:modified_time" content="2026-12-15T03:55:51.300Z">
+<meta property="article:modified_time" content="2026-12-18T06:52:13.102Z">
 <meta property="article:author" content="杨浦老苏">
 <meta property="article:tag" content="docker">
 <meta property="article:tag" content="仓库管理">
@@ -464,7 +464,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-12-15 11:55:51" itemprop="dateModified" datetime="2026-12-15T11:55:51+08:00">2026-12-15</time>
+      <time title="修改时间：2026-12-18 14:52:13" itemprop="dateModified" datetime="2026-12-18T14:52:13+08:00">2026-12-18</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -556,7 +556,7 @@
 
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/images2022@main/picgo/2022/12/202212201357772.png"></p>
 <h2 id="修改-docker-compose-yml"><a href="#修改-docker-compose-yml" class="headerlink" title="修改 docker-compose.yml"></a>修改 docker-compose.yml</h2><p>主要就是端口，本地端口不冲突就行，不确定的话可以用命令查一下</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 查看端口占用</span></span><br><span class="line">netstat -tunlp | grep 端口号</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 查看端口占用</span></span><br><span class="line">netstat <span class="attr">-tunlp</span> | grep 端口号</span><br></pre></td></tr></table></figure>
 
 <p>在 <code>GreaterWMS</code> 根目录中找到 <code>docker-compose.yml</code> 文件</p>
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/images2022@main/picgo/2022/12/202212201431937.png"></p>
@@ -619,7 +619,7 @@
 <p>改为 <code>server 192.168.0.197:8285;</code></p>
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/images2022@main/picgo/2022/12/202212201442314.png"></p>
 <h1 id="启动"><a href="#启动" class="headerlink" title="启动"></a>启动</h1><p>准备工作完成后，就可以开始启动了</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 一键启动</span></span><br><span class="line">docker-compose up -d</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 一键启动</span></span><br><span class="line">docker-compose up <span class="attr">-d</span></span><br></pre></td></tr></table></figure>
 
 <blockquote>
 <p>按照官方的<strong>特别备注</strong>：执行 <code>docker-compose up -d</code> 后会自动下载前端依赖，有时会下载失败，导致前端无法启动，此时先执行 <code>docker-compose down</code> 再<code>docker-compose up -d</code> 重新下载，直至成功为止。</p>
@@ -637,7 +637,7 @@
 <h2 id="编译前端"><a href="#编译前端" class="headerlink" title="编译前端"></a>编译前端</h2><blockquote>
 <p>不编译的话，访问后端地址不能登录，会一直显示网络错误</p>
 </blockquote>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 进入前端容器  </span></span><br><span class="line">docker <span class="built_in">exec</span> -it greaterwms_front /bin/bash</span><br><span class="line"></span><br><span class="line"><span class="comment"># 编译前端代码  </span></span><br><span class="line">quasar build</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 进入前端容器  </span></span><br><span class="line">docker <span class="built_in">exec</span> <span class="attr">-it</span> greaterwms_front /bin/bash</span><br><span class="line"></span><br><span class="line"><span class="comment"># 编译前端代码  </span></span><br><span class="line">quasar build</span><br></pre></td></tr></table></figure>
 
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/images2022@main/picgo/2022/12/202212201549305.png"></p>
 <p>编译完成</p>
@@ -645,7 +645,7 @@
 <p>我们可以在 <code>/docker/GreaterWMS/templates/dist/spa</code> 中看到生成的前端代码</p>
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/images2022@main/picgo/2022/12/202212201617830.png"></p>
 <p>然后先删再启动</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 一键卸载</span></span><br><span class="line">docker-compose down</span><br><span class="line"></span><br><span class="line"><span class="comment"># 再一键启动</span></span><br><span class="line">docker-compose up -d</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 一键卸载</span></span><br><span class="line">docker-compose down</span><br><span class="line"></span><br><span class="line"><span class="comment"># 再一键启动</span></span><br><span class="line">docker-compose up <span class="attr">-d</span></span><br></pre></td></tr></table></figure>
 
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/images2022@main/picgo/2022/12/202212201618617.png"></p>
 <h1 id="运行"><a href="#运行" class="headerlink" title="运行"></a>运行</h1><p>是否可以浏览还需要看日志</p>

@@ -32,7 +32,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://cdn.jsdelivr.net/gh/wbsu2003/gitnote-images@master/mynote/2020/08/04/1596522249190-1596522249198.png">
 <meta property="article:published_time" content="2020-08-16T01:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-15T03:55:51.288Z">
+<meta property="article:modified_time" content="2026-12-18T06:52:13.092Z">
 <meta property="article:author" content="杨浦老苏">
 <meta property="article:tag" content="Laravel">
 <meta property="article:tag" content="WebStack">
@@ -464,7 +464,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-12-15 11:55:51" itemprop="dateModified" datetime="2026-12-15T11:55:51+08:00">2026-12-15</time>
+      <time title="修改时间：2026-12-18 14:52:13" itemprop="dateModified" datetime="2026-12-18T14:52:13+08:00">2026-12-18</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -533,13 +533,13 @@
 <p>可以看到这个镜像默认安装的后台 <code>Laravel-admin</code> 版本为1.6.9，右下角也有</p>
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/gitnote-images@master/mynote/2020/08/05/1596607537785-1596607537791.png" alt="title"></p>
 <h2 id="后台版本的更新"><a href="#后台版本的更新" class="headerlink" title="后台版本的更新"></a>后台版本的更新</h2><p>升级主要是解决漏洞而不全是为了新的功能，所以看个人的需要。</p>
-<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 更新到最新版本</span></span><br><span class="line">composer require encore/laravel-admin -vvv</span><br><span class="line"></span><br><span class="line"><span class="comment"># 更新到开发版本</span></span><br><span class="line">composer require encore/laravel-admin:dev-master -vvv</span><br><span class="line"></span><br><span class="line"><span class="comment"># 更新指定版本</span></span><br><span class="line">composer require encore/laravel-admin:1.6.15 -vvv</span><br></pre></td></tr></table></figure>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 更新到最新版本</span></span><br><span class="line">composer require encore/laravel-admin <span class="attr">-vvv</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 更新到开发版本</span></span><br><span class="line">composer require encore/laravel-admin:dev-master <span class="attr">-vvv</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 更新指定版本</span></span><br><span class="line">composer require encore/laravel-admin:1.6.15 <span class="attr">-vvv</span></span><br></pre></td></tr></table></figure>
 
 <p>这里我们直接更新到最新版本，按照官方给的 <strong>「注意事项」</strong>：</p>
 <blockquote>
 <p>由于每个版本的静态资源或者语言包都有可能会有更新，所以升级版本之后最好运行下面的命令</p>
 </blockquote>
-<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 强制发布静态资源文件</span></span><br><span class="line">php artisan vendor:publish --tag=laravel-admin-assets --force</span><br><span class="line"></span><br><span class="line"><span class="comment"># 强制发布语言包文件</span></span><br><span class="line">php artisan vendor:publish --tag=laravel-admin-lang --force</span><br><span class="line"></span><br><span class="line"><span class="comment"># 清理视图缓存</span></span><br><span class="line">php artisan view:clear</span><br></pre></td></tr></table></figure>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 强制发布静态资源文件</span></span><br><span class="line">php artisan vendor:publish <span class="attr">--tag</span>=laravel-admin-assets <span class="attr">--force</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 强制发布语言包文件</span></span><br><span class="line">php artisan vendor:publish <span class="attr">--tag</span>=laravel-admin-lang <span class="attr">--force</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 清理视图缓存</span></span><br><span class="line">php artisan view:clear</span><br></pre></td></tr></table></figure>
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/gitnote-images@master/mynote/2020/08/04/1596507644238-1596507644239.png" alt="title"></p>
 <p>重启镜像，最后不要忘记清理浏览器缓存。再次查看，版本已升级为1.8.1</p>
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/gitnote-images@master/mynote/2020/08/04/1596521187248-1596521187285.png" alt="title"></p>
@@ -576,7 +576,7 @@
 <figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 诊断</span></span><br><span class="line">composer diagnose</span><br></pre></td></tr></table></figure>
 
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/gitnote-images@master/mynote/2020/08/05/1596599212921-1596599212947.png" alt="title"></p>
-<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 升级 key</span></span><br><span class="line">composer self-update --update-keys</span><br></pre></td></tr></table></figure>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 升级 key</span></span><br><span class="line">composer self-update <span class="attr">--update-keys</span></span><br></pre></td></tr></table></figure>
 
 <p>在 <span class="exturl" data-url="aHR0cHM6Ly9jb21wb3Nlci5naXRodWIuaW8vcHVia2V5cy5odG1s">https://composer.github.io/pubkeys.html<i class="fa fa-external-link-alt"></i></span>  能找到需要的 <code>key</code>， 按提示依次输入 <code>Dev / Snapshot Public Key</code> 和 <code>Tags Public Key</code></p>
 <p><img src="https://cdn.jsdelivr.net/gh/wbsu2003/gitnote-images@master/mynote/2020/08/05/1596599534922-1596599534930.png" alt="title"></p>
